@@ -1,0 +1,26 @@
+# Compiled Java output
+bin/
+out/
+java_out/
+*.class
+
+# JARs / libraries
+lib/
+
+# Python output / caches
+python_out/
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Binary / media files in source tree
+*.zip
+*.png
+*.jpg
+*.gif
+
+# IDE / tool directories
+.vscode/
+.claude/
+.idea/
+*.iml
