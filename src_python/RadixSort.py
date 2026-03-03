@@ -6,9 +6,8 @@ CHAR_OFFSET_SMALL_LETTER_A = 97
 
 def radix_sort(input_: List[int]) -> List[int]:
     """Sort integers using radix sort, LSD first."""
-    for place in range(1, 1000000001):
-        if place > 1000000000:
-            break
+    place = 1
+    while place <= 1000000000:
         input_ = _counting_sort(input_, place)
         place *= 10
     return input_
@@ -94,4 +93,4 @@ if __name__ == "__main__":
         print(c)
     for s in m2:
         print(s)
-    print(f"{(end - start) * 1000:.0f} ms")
+    print(f"{(end - start) * 1000:.0f}")

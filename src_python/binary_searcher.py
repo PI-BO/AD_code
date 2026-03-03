@@ -2,7 +2,7 @@ from typing import List
 
 
 def main() -> None:
-    print(f"5//2 = {5 // 2}")
+    print(f"5/2 = {5 // 2}")
     test = [1, 4, 6, 7, 9, 11, 12]
     ret = binary_search_rec(test, 0, 0, len(test) - 1)
     print(f"an oder nach Index: {ret}")

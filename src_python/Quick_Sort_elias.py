@@ -30,7 +30,7 @@ def _partitioniere(a: List[int], left: int, right: int) -> Tuple[int, int]:
 
 
 def swap(a: List[int], low: int, height: int) -> None:
-    print(f"element at index: {low}\that den Wert: {a[low]}     into Index: {height}   Wert: {a[height]}")
+    print(f"element at index :   {low}\that den Wert:   {a[low]}     into Index    :{height}   Wert: {a[height]}")
     a[low], a[height] = a[height], a[low]
 
 

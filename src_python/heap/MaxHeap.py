@@ -9,7 +9,7 @@ class MaxHeap(Generic[T]):
     def __init__(self, some_field_data: list):
         if not some_field_data:
             raise ValueError("Kein/ungueltiges Feld.")
-        self.data: list = list(some_field_data)
+        self.data: list = some_field_data
         self._kapazitaet: int = len(some_field_data)
         self._groesse: int = len(some_field_data)
         # Restore heap property (heapify bottom-up)
@@ -28,7 +28,7 @@ class MaxHeap(Generic[T]):
         current = self._groesse
         if self._groesse == self._kapazitaet:
             self._kapazitaet *= 2
-            self.data.extend([None] * (self._kapazitaet - len(self.data)))
+            self.data = list(self.data) + [None] * (self._kapazitaet - len(self.data))
         self._groesse += 1
         while current != 0 and self.data[self._parent(current)] < x:
             self.data[current] = self.data[self._parent(current)]
@@ -85,6 +85,10 @@ class MaxHeap(Generic[T]):
 
 if __name__ == "__main__":
     a = [4, 3, 6, 8, 2, 9]
-    heap = MaxHeap(a[:])
+    heap = MaxHeap(a)
     MaxHeap.heapsort(a)
+    print(a)
+    heap.delete_max()
+    print(a)
+    heap.delete_max()
     print(a)

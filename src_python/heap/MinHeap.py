@@ -14,7 +14,7 @@ class MinHeap(Generic[T]):
             return
         if not some_field_data:
             raise ValueError("Kein/ungueltiges Feld.")
-        self.data = list(some_field_data)
+        self.data = some_field_data
         self._kapazitaet = len(some_field_data)
         self._groesse = len(some_field_data)
         # Restore heap property (heapify bottom-up)
@@ -33,7 +33,7 @@ class MinHeap(Generic[T]):
         current = self._groesse
         if self._groesse == self._kapazitaet:
             self._kapazitaet *= 2
-            self.data.extend([None] * (self._kapazitaet - len(self.data)))
+            self.data = list(self.data) + [None] * (self._kapazitaet - len(self.data))
         self._groesse += 1
         while current != 0 and self.data[self._parent(current)] > x:
             self.data[current] = self.data[self._parent(current)]

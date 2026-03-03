@@ -22,7 +22,7 @@ class MyClosedHashtable(Generic[K, V]):
         # self.tag_array = [EMPTY] * self.capacity
         # self.bucket_array = [None] * self.capacity
         # self.size = 0
-        self.capacity = a_capacity
+        self.capacity = 0
         self.tag_array: List[int] = []
         self.bucket_array: List[Optional[HashElement]] = []
         self._size = 0
