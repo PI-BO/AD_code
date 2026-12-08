@@ -27,7 +27,7 @@ class HashIntNode {
         // This implements hash function to find index for a key
         private int getHashIndex(int key) {
             int hashCode = key; //.hashCode();
-            int index = hashCode % numOfBuckets;
+            int index = Math.floorMod(hashCode, numOfBuckets); // floorMod statt %: auch für negative Schlüssel in 0 … numOfBuckets-1
             return index;
         }
         // Method to remove a given key

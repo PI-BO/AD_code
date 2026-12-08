@@ -32,7 +32,9 @@ class MyClosedHashtableForInts  {
     public int s (int j, int key) {
         
     	// double Hashing
-    	return j*(1+(key % (capacity-2)));
+    	// h'(k) = 1 + (k mod (m-2)); floorMod statt %, damit h' auch für negative Schlüssel positiv ist
+    	int h2 = 1 + Math.floorMod(key, capacity - 2);
+    	return j * h2;
     	
     	/* // lineares Sondieren
         return j;
@@ -66,8 +68,8 @@ class MyClosedHashtableForInts  {
         while (tagArray[i] == OCCUPIED) {
       /* Untersuche naechsten Eintrag in Sondierungsfolge */
         	
-        	i = Math.abs(k - s(j, key)) % capacity;
-            //i = (k + s(j, key)) % capacity;
+            // gleiche Sondierungsfolge wie in searchForKey (vorher: Math.abs(k - s(j, key)) % capacity)
+            i = (k + s(j, key)) % capacity;
         	
             j++;
         }
