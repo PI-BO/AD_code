@@ -32,7 +32,7 @@ public class BinarySearchTree {
 	}
 	public void remove(int key) {
 		if (search(key)) {
-			removeHelp(this.root, key);
+			this.root = removeHelp(this.root, key);
 		} else {
 			System.out.println(key + " konnte nicht gefunden werden.");
 		}
@@ -48,16 +48,16 @@ public class BinarySearchTree {
 			if (node.left == null && node.right == null) {
 				node = null;
 			} else if (node.right != null) { // Es muss ein Nachfolger gesucht werden, der den Knoten ersetzt
-				node.key = getSuccesor(node);
+				node.key = getSuccessor(node);
 				node.right = removeHelp(node.right, node.key);
 			} else { // Es muss ein Vorgaenger gesucht werden, der den Knoten ersetzt
 				node.key = getPredecessor(node);
-				node.left = removeHelp(node.right, node.key);
+				node.left = removeHelp(node.left, node.key);
 			}
 		}
 		return node;
 	}
-	private int getSuccesor(BaumKnoten node) { // diese Methode sucht den kleinsten Wert unter dem rechten Kind des
+	private int getSuccessor(BaumKnoten node) { // diese Methode sucht den kleinsten Wert unter dem rechten Kind des
 												// Wurzelknotens.
 		node = node.right;
 		while (node.left != null) {

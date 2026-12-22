@@ -13,9 +13,9 @@ public class BinarySearchTree<K extends Comparable<K>, V> {
     public V find(K key) {
         BinaryTreeNode<K, V> current = root; // start search for key at the root
         while (current != null) { // While not beyond a leaf yet ...
-            if (key.compareTo(current.key) == -1) {
+            if (key.compareTo(current.key) < 0) {
                 current = current.leftChild;
-            } else if (key.compareTo(current.key) == 1) {
+            } else if (key.compareTo(current.key) > 0) {
                 current = current.rightChild;
             } else {
                 return (V) current.value; // found node with search key!
@@ -27,9 +27,9 @@ public class BinarySearchTree<K extends Comparable<K>, V> {
     public BinaryTreeNode<K, V> findNode(K key) {
         BinaryTreeNode<K, V> current = root; // start search for key at the root
         while (current != null) { // While not beyond a leaf yet ...
-            if (key.compareTo(current.key) == -1) {
+            if (key.compareTo(current.key) < 0) {
                 current = current.leftChild;
-            } else if (key.compareTo(current.key) == 1) {
+            } else if (key.compareTo(current.key) > 0) {
                 current = current.rightChild;
             } else {
                 return current; // found node with search key!
@@ -42,10 +42,10 @@ public class BinarySearchTree<K extends Comparable<K>, V> {
                 BinaryTreeNode<K, V> current = root; // start search for key at the root
                 BinaryTreeNode<K, V> parent = null;
                 while (current != null) { // While not beyond a leaf yet ...
-                    if (key.compareTo(current.key) == -1) {
+                    if (key.compareTo(current.key) < 0) {
                         parent = current;
                         current = current.leftChild;
-                    } else if (key.compareTo(current.key) == 1) {
+                    } else if (key.compareTo(current.key) > 0) {
                         parent = current;
                         current = current.rightChild;
                     } else {
@@ -83,14 +83,16 @@ public class BinarySearchTree<K extends Comparable<K>, V> {
 
     public void delete(K key) {
         BinaryTreeNode<K, V> current = root;
+        if (current == null) // empty tree: nothing to delete
+            return;
         BinaryTreeNode<K, V> parent = null; // maintain a ref to the parent node of current node
         boolean currentIsLeftChild = false; // maintain if current is left or right child of parent
         while (current != null && current.key.compareTo(key) != 0) {// search for node with key to delete
             parent = current;
-            if (key.compareTo(current.key) == -1) {
+            if (key.compareTo(current.key) < 0) {
                 current = current.leftChild;
                 currentIsLeftChild = true;
-            } else if (key.compareTo(current.key) == 1) {
+            } else if (key.compareTo(current.key) > 0) {
                 current = current.rightChild;
                 currentIsLeftChild = false;
 
@@ -128,21 +130,17 @@ public class BinarySearchTree<K extends Comparable<K>, V> {
             // Case 3: node to delete has left and right child
         } else {
             BinaryTreeNode<K, V> successorNode = current.rightChild;
-            BinaryTreeNode<K, V> successorNodeParent = parent;
+            BinaryTreeNode<K, V> successorNodeParent = current;
             while (successorNode.leftChild != null) {
                 successorNodeParent = successorNode;
                 successorNode = successorNode.leftChild;
             }
             current.key = successorNode.key;
             current.value = successorNode.value;
-            if (successorNodeParent == parent) {
-                if (currentIsLeftChild) {
-                    successorNodeParent.leftChild = current;
-                } else
-                    successorNodeParent.rightChild = current;
-                current.rightChild = null;
-            } else
-                successorNodeParent.leftChild = null;
+            if (successorNodeParent == current) // successor is the right child of current
+                current.rightChild = successorNode.rightChild;
+            else // unlink successor; its right subtree moves up
+                successorNodeParent.leftChild = successorNode.rightChild;
         }
     }
 
@@ -156,12 +154,14 @@ public class BinarySearchTree<K extends Comparable<K>, V> {
 
     public BinaryTreeNode<K, V> getSuccessor(K key) {
         BinaryTreeNode<K, V> current = findNode(key); // beginne Suche bei Knoten mit Key key.
-        if (current.rightChild == null) {
-            BinaryTreeNode<K, V> parent = findParentNode(key);
-            if (parent.leftChild == current)
-                return parent; //Vater ist Nachfolger, falls key an linkem Kind
-            else
-                return null;  //key hat keinen Nachfolger, da keinen Vater,oder ist linkes Kind
+        if (current == null)
+            return null; // key nicht im Baum
+        if (current.rightChild == null) { // Nachfolger = letzter Vorfahr, an dem der Suchpfad nach links abbiegt
+            BinaryTreeNode<K, V> succ = null, node = root;
+            while (node != current)
+                if (key.compareTo(node.key) < 0) { succ = node; node = node.leftChild; }
+                else node = node.rightChild;
+            return succ; // null: key ist das Maximum
         }
         current = current.rightChild;
         while (current.leftChild != null) { // While not beyond a leaf yet ...
